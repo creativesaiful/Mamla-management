@@ -13,17 +13,12 @@ Mamla Management হলো আইনজীবী ও চেম্বারের
 - SMS পাঠানো ও SMS লগ
 - Render/Docker আকারে cloud deployment
 
-## Live deployment
-
-- Live URL: https://mamla-management.onrender.com
-- Login URL: https://mamla-management.onrender.com/login
-- Platform: Render free web service এবং PostgreSQL
-- Render web service ঘুমিয়ে থাকলে প্রথম request-এ কিছু সময় লাগতে পারে।
-- Free PostgreSQL-এর মেয়াদ/ব্যবহারের সীমা থাকতে পারে।
-
 ## প্রথমবার লগইন
 
 [database/seeders/DatabaseSeeder.php](database/seeders/DatabaseSeeder.php)-এর seed-এ প্রাথমিক super-admin তৈরি হয়।
+
+- মোবাইল/লগইন: `01700000099`
+- পাসওয়ার্ড: `123456789`
 
 প্রথমবার প্রবেশের পর পাসওয়ার্ড পরিবর্তন করা বাঞ্ছনীয়। পাসওয়ার্ডটি সহজ এবং অনুমানযোগ্য, তাই production-এ নিজস্ব strong password ব্যবহার করুন।
 
@@ -152,10 +147,12 @@ Deployment startup থেকে DatabaseSeeder চালাতে:
 
 ```dotenv
 RUN_DATABASE_SEEDER=true
+SUPER_ADMIN_MOBILE=01700000099
+SUPER_ADMIN_PASSWORD=strong-password
 SUPER_ADMIN_NAME="Super Admin"
 ```
 
-Seeder-এর জন্য প্রয়োজনীয় mobile ও password Render environment variables হিসেবে পৃথকভাবে সেট করুন। Seeder সফলভাবে চলার পর `RUN_DATABASE_SEEDER=false` করা নিরাপদ।
+Seeder সফলভাবে চলার পর `RUN_DATABASE_SEEDER=false` করা নিরাপদ।
 
 ## Docker
 
