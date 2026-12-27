@@ -59,7 +59,5 @@ RUN chmod +x /usr/local/bin/docker-entrypoint
 RUN mkdir -p storage/framework/{cache,sessions,views} storage/logs bootstrap/cache \
     && chown -R www-data:www-data storage bootstrap/cache
 
-USER www-data
-
 ENTRYPOINT ["docker-entrypoint"]
 CMD ["apache2-foreground"]
