@@ -9,7 +9,7 @@ COPY vite.config.js ./
 COPY resources ./resources
 RUN npm run build
 
-FROM composer:2 AS dependencies
+FROM composer:2.8.8 AS dependencies
 
 WORKDIR /app
 
