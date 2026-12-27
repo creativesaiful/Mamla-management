@@ -17,27 +17,25 @@ class CaseDiaryController extends Controller
 {
     public function __construct()
     {
-        if (Auth::check() && !in_array(Auth::user()->role, ['lawyer', 'staff'])) {
+        if (Auth::check() && !in_array(Auth::user()->role, ['admin', 'lawyer', 'staff'], true)) {
             abort(403, 'This action is unauthorized.');
         }
     }
     
     public function index(Request $request)
     {
-
-      
         $cases = CaseDiary::query();
 
         if (Auth::user()->isAdmin()) {
-            // Admin sees all cases
             $cases = $cases->with('chamber');
         } else {
-            // Lawyer/Staff sees only their chamber's cases
             $cases = $cases->where('chamber_id', Auth::user()->chamber_id);
         }
 
         $cases = $cases->latest()->get();
-        $courts = CourtList::all();
+        $courts = Auth::user()->isAdmin()
+            ? CourtList::all()
+            : CourtList::where('chamber_id', Auth::user()->chamber_id)->get();
 
         return view('cases.index', compact('cases', 'courts'));
     }
@@ -58,7 +56,9 @@ class CaseDiaryController extends Controller
         if ($query) {
             $cases->where(function ($q) use ($query) {
                 $q->where('case_number', 'like', "%{$query}%")
-                    ->orWhere('court_name', 'like', "%{$query}%")
+                    ->orWhereHas('court', function ($courtQuery) use ($query) {
+                        $courtQuery->where('court_name', 'like', "%{$query}%");
+                    })
                     ->orWhere('plaintiff_name', 'like', "%{$query}%")
                     ->orWhere('defendant_name', 'like', "%{$query}%")
                     ->orWhere('lawyer_side', 'like', "%{$query}%")
@@ -82,7 +82,9 @@ class CaseDiaryController extends Controller
     public function create()
     {
         $this->authorize('create', CaseDiary::class);
-        $courts = CourtList::all();
+        $courts = Auth::user()->isAdmin()
+            ? CourtList::all()
+            : CourtList::where('chamber_id', Auth::user()->chamber_id)->get();
         return view('cases.create', compact('courts'));
     }
 
@@ -107,6 +109,11 @@ class CaseDiaryController extends Controller
             'short_order' => 'required|string',
             'comments' => 'nullable|string',
         ]);
+
+        $court = CourtList::findOrFail($validated['court_id']);
+        if (!Auth::user()->isAdmin() && $court->chamber_id !== Auth::user()->chamber_id) {
+            abort(403, 'This action is unauthorized.');
+        }
 
         $validated['chamber_id'] = Auth::user()->chamber_id;
         $validated['created_by'] = Auth::id();
@@ -174,7 +181,9 @@ public function editedDateUpdate(Request $request, Date $date)
     public function edit(CaseDiary $caseDiary)
     {
         $this->authorize('update', $caseDiary);
-        $courts = CourtList::all();
+        $courts = Auth::user()->isAdmin()
+            ? CourtList::all()
+            : CourtList::where('chamber_id', Auth::user()->chamber_id)->get();
         return view('cases.edit', compact('caseDiary', 'courts'));
     }
 
@@ -194,6 +203,11 @@ public function editedDateUpdate(Request $request, Date $date)
         ]);
  
         
+        $court = CourtList::findOrFail($validated['court_id']);
+        if (!Auth::user()->isAdmin() && $court->chamber_id !== Auth::user()->chamber_id) {
+            abort(403, 'This action is unauthorized.');
+        }
+
         $caseDiary->update($validated);
             Toastr::success('Case updated successfully.', 'Success');
 
@@ -256,7 +270,16 @@ public function editedDateUpdate(Request $request, Date $date)
 
         if ($query) {
             $cases->where(function ($q) use ($query) {
-                // Same search logic as search method
+                $q->where('case_number', 'like', "%{$query}%")
+                    ->orWhereHas('court', function ($courtQuery) use ($query) {
+                        $courtQuery->where('court_name', 'like', "%{$query}%");
+                    })
+                    ->orWhere('plaintiff_name', 'like', "%{$query}%")
+                    ->orWhere('defendant_name', 'like', "%{$query}%")
+                    ->orWhere('lawyer_side', 'like', "%{$query}%")
+                    ->orWhere('client_mobile', 'like', "%{$query}%")
+                    ->orWhere('short_order', 'like', "%{$query}%")
+                    ->orWhere('details', 'like', "%{$query}%");
             });
         }
         
@@ -310,21 +333,19 @@ $templateProcessor = new \PhpOffice\PhpWord\TemplateProcessor(storage_path('app/
     ]);
 }
 
-    public function addComment(Request $request, CaseDiary $case)
+    public function addComment(Request $request, CaseDiary $caseDiary)
     {
-        $this->authorize('view', $case);
-        
+        $this->authorize('view', $caseDiary);
+
         $request->validate([
             'comment_text' => 'required|string',
         ]);
-        
-        $case->comments()->create([
+
+        $caseDiary->comments()->create([
             'user_id' => Auth::id(),
-            'comment_text' => $request->comment_text
+            'comment_text' => $request->comment_text,
         ]);
 
-        
-        
         return back()->with('success', 'Comment added successfully.');
     }
 

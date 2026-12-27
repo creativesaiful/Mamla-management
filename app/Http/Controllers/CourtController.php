@@ -20,7 +20,7 @@ class CourtController extends Controller
 
     public function index()
     {
-        $courts = CourtList::all();
+        $courts = CourtList::where('chamber_id', Auth::user()->chamber_id)->get();
         return view('courts.index', compact('courts'));
     }
 
@@ -52,23 +52,36 @@ class CourtController extends Controller
 
     public function edit(CourtList $court)
     {
+        if (Auth::user()->isAdmin() || $court->chamber_id !== Auth::user()->chamber_id) {
+            if (!Auth::user()->isAdmin()) {
+                abort(403, 'This action is unauthorized.');
+            }
+        }
         return view('courts.edit', compact('court'));
     }
 
     public function update(Request $request, CourtList $court)
     {
+        if (!Auth::user()->isAdmin() && $court->chamber_id !== Auth::user()->chamber_id) {
+            abort(403, 'This action is unauthorized.');
+        }
+
         $request->validate([
             'court_name' => 'required|string|max:255',
             'judge_name' => 'nullable|string|max:255',
         ]);
 
-        $court->update($request->all());
+        $court->update($request->only(['court_name', 'judge_name']));
         toastr::success('Court updated successfully.', 'Success');
         return redirect()->route('courts.index')->with('success', 'Court updated successfully.');
     }
 
     public function destroy(CourtList $court)
     {
+        if (!Auth::user()->isAdmin() && $court->chamber_id !== Auth::user()->chamber_id) {
+            abort(403, 'This action is unauthorized.');
+        }
+
         $court->delete();
         toastr::success('Court deleted successfully.', 'Success');
         return redirect()->route('courts.index')->with('success', 'Court deleted successfully.');

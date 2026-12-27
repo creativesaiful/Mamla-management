@@ -21,7 +21,7 @@ class DatabaseSeeder extends Seeder
 
         // Create a default chamber
         $chamber = \App\Models\Chamber::create([
-            'name' => 'Default Chamber',
+            'chamber_no' => '1001',
             'address' => 'Dhaka, Bangladesh',
         ]);
         
@@ -57,8 +57,11 @@ class DatabaseSeeder extends Seeder
             'Nari-O-Shishu Nirjaton Damon Tribunal'
         ];
 
-        foreach ($courts as $court) {
-            CourtList::create(['name' => $court]);
+        foreach ($courts as $courtName) {
+            CourtList::create([
+                'court_name' => $courtName,
+                'chamber_id' => $chamber->id,
+            ]);
         }
     }
 }

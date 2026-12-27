@@ -1,0 +1,13 @@
+.git
+.github
+.env
+.env.*
+.idea
+.vscode
+node_modules
+vendor
+public/build
+public/hot
+storage/*.key
+storage/logs/*
+bootstrap/cache/*.php

@@ -45,7 +45,7 @@
                                 @endif
                             </td>
 
-                            <td>{{ $log->user->name }}</td>
+                            <td>{{ $log->user?->name ?? 'Unknown User' }}</td>
                             <td>{{ $log->created_at->format('d-m-Y H:i') }}</td>
                         </tr>
                     @empty
@@ -63,6 +63,10 @@
 @push('scripts')
 <script>
 $(document).ready(function() {
+    if (!$('#smsTable tbody tr').length || $('#smsTable tbody td[colspan]').length) {
+        return;
+    }
+
     $('#smsTable').DataTable({
         responsive: true,
         pageLength: 100,

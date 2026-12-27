@@ -28,8 +28,21 @@ class SendBulkSmsJob implements ShouldQueue
 
     public function handle()
     {
-        $apiKey = "S52hHvOvP2rAEm2AUeQp";
-        $senderId = "8809617615541";
+        $apiKey = config('services.bulksms.api_key');
+        $senderId = config('services.bulksms.sender_id');
+
+        if (!$apiKey || !$senderId) {
+            SmsLog::create([
+                'mobile' => $this->mobile,
+                'message' => $this->message,
+                'status' => 'failed',
+                'provider' => 'BulkSMSBD',
+                'response' => 'SMS credentials are not configured',
+                'chamber_id' => $this->chamber_id,
+                'user_id' => $this->user_id,
+            ]);
+            return;
+        }
 
         // Format mobile number
         $mobile = preg_replace('/[^0-9]/', '', $this->mobile);

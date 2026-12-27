@@ -29,6 +29,10 @@ class ChamberAccess
         return $next($request);
     }
 
+    if (Auth::check() && Auth::user()->isAdmin()) {
+        return $next($request);
+    }
+
     abort(403, 'Unauthorized access to this case.');
 }
 

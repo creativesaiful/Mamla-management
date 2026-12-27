@@ -20,11 +20,13 @@ class SmsController extends Controller
             'sms_text' => 'required'
         ]);
 
-        $selectedMobiles = explode(',', $request->mobiles);
+        $selectedMobiles = array_unique(array_filter(array_map('trim', explode(',', $request->mobiles))));
 
         foreach ($selectedMobiles as $mobile) {
 
-            $caseDiary = CaseDiary::where('client_mobile', $mobile)->first();
+            $caseDiary = CaseDiary::where('chamber_id', auth()->user()->chamber_id)
+                ->where('client_mobile', $mobile)
+                ->first();
 
             if (!$caseDiary) {
                 continue;

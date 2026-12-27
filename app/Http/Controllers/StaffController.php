@@ -66,35 +66,40 @@ class StaffController extends Controller
          
     }
 
-    public function inactive($stuff) 
+    public function inactive($staffId)
     {
-        //check if the staff belongs to the same chamber
+        $staffMember = User::where('role', 'staff')
+            ->where('chamber_id', Auth::user()->chamber_id)
+            ->findOrFail($staffId);
 
-        if (Auth::user()->chamber_id !== User::findOrFail($stuff)->chamber_id) {
-            abort(403, 'This action is unauthorized.');
-        }
-
-        $staffMember = User::findOrFail($stuff);
         $staffMember->approved = false;
         $staffMember->save();
 
         toastr()->success('Staff member deactivated successfully.', 'Success');
-
         return redirect()->route('staff.index')->with('status', 'Staff member deactivated successfully.');
     }
 
-    public function active($stuff) 
+    public function active($staffId)
     {
-        //check if the staff belongs to the same chamber
-        if (Auth::user()->chamber_id !== User::findOrFail($stuff)->chamber_id) {
-            abort(403, 'This action is unauthorized.');
-        }
+        $staffMember = User::where('role', 'staff')
+            ->where('chamber_id', Auth::user()->chamber_id)
+            ->findOrFail($staffId);
 
-        $staffMember = User::findOrFail($stuff);
         $staffMember->approved = true;
         $staffMember->save();
 
         toastr()->success('Staff member activated successfully.', 'Success');
         return redirect()->route('staff.index')->with('status', 'Staff member activated successfully.');
+    }
+
+    public function destroy($staffId)
+    {
+        $staffMember = User::where('role', 'staff')
+            ->where('chamber_id', Auth::user()->chamber_id)
+            ->findOrFail($staffId);
+
+        $staffMember->delete();
+        toastr()->success('Staff member deleted successfully.', 'Success');
+        return redirect()->route('staff.index')->with('status', 'Staff member deleted successfully.');
     }
 }

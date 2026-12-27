@@ -73,6 +73,8 @@ Route::middleware(['auth', RedirectIfNotApproved::class])->group(function () {
     Route::prefix('cases')->name('cases.')->group(function () {
     Route::get('/', [CaseDiaryController::class, 'index'])->name('index');
     Route::get('/create', [CaseDiaryController::class, 'create'])->name('create');
+    Route::get('/search', [CaseDiaryController::class, 'search'])->name('search');
+    Route::get('/pdf-export', [CaseDiaryController::class, 'exportPdf'])->name('export.pdf');
     Route::post('/', [CaseDiaryController::class, 'store'])->name('store');
 
     
@@ -94,9 +96,6 @@ Route::middleware(['auth', RedirectIfNotApproved::class])->group(function () {
           Route::post('/generate-docx/{caseDiary}', [CaseDiaryController::class, 'generateDocx'])
     ->name('generate.docx');
     });
-
-    Route::get('/search', [CaseDiaryController::class, 'search'])->name('search');
-    Route::get('/pdf-export', [CaseDiaryController::class, 'exportPdf'])->name('export.pdf');
     });
 
     // courts
@@ -126,7 +125,7 @@ Route::middleware(['auth', RedirectIfNotApproved::class])->group(function () {
     Route::post('/send-sms', [SmsController::class, 'sendSmsBulk'])->name('send.sms');
 
 
-    Route::post('/{case}/comment', [CaseDiaryController::class, 'addComment'])->name('comment.add');
+    Route::post('/{caseDiary}/comment', [CaseDiaryController::class, 'addComment'])->name('comment.add');
 
     // Bkash Payment
     Route::get('/bkash/payment', [PaymentController::class, 'initiate'])->name('bkash.initiate');
