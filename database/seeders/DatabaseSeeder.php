@@ -5,46 +5,51 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use App\Models\User;
 use App\Models\CourtList;
+use App\Models\Chamber;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Create an Admin user
-        User::create([
-            'name' => 'Admin User',
-            'mobile' => '01700000001',
-            'password' => Hash::make('password'),
-            'role' => 'admin',
-            'approved' => true,
-        ]);
+        User::updateOrCreate(
+            ['mobile' => env('SUPER_ADMIN_MOBILE', '01700000099')],
+            [
+                'name' => env('SUPER_ADMIN_NAME', 'Super Admin'),
+                'password' => Hash::make(env('SUPER_ADMIN_PASSWORD', '123456789')),
+                'role' => 'admin',
+                'approved' => true,
+                'chamber_id' => null,
+                'bar_number' => null,
+            ]
+        );
 
-        // Create a default chamber
-        $chamber = \App\Models\Chamber::create([
-            'chamber_no' => '1001',
-            'address' => 'Dhaka, Bangladesh',
-        ]);
+        $chamber = Chamber::firstOrCreate(
+            ['chamber_no' => '1001'],
+            ['address' => 'Dhaka, Bangladesh']
+        );
         
-        // Create a Lawyer for testing
-        User::create([
-            'name' => 'Test Lawyer',
-            'mobile' => '01700000002',
-            'password' => Hash::make('password'),
-            'role' => 'lawyer',
-            'chamber_id' => $chamber->id,
-            'bar_number' => '12345',
-            'approved' => true,
-        ]);
+        User::updateOrCreate(
+            ['mobile' => '01700000002'],
+            [
+                'name' => 'Test Lawyer',
+                'password' => Hash::make('password'),
+                'role' => 'lawyer',
+                'chamber_id' => $chamber->id,
+                'bar_number' => '12345',
+                'approved' => true,
+            ]
+        );
 
-        // Create a Staff for testing
-        User::create([
-            'name' => 'Test Staff',
-            'mobile' => '01700000003',
-            'password' => Hash::make('password'),
-            'role' => 'staff',
-            'chamber_id' => $chamber->id,
-            'approved' => true,
-        ]);
+        User::updateOrCreate(
+            ['mobile' => '01700000003'],
+            [
+                'name' => 'Test Staff',
+                'password' => Hash::make('password'),
+                'role' => 'staff',
+                'chamber_id' => $chamber->id,
+                'approved' => true,
+            ]
+        );
 
         // Court lists
         $courts = [
@@ -58,10 +63,12 @@ class DatabaseSeeder extends Seeder
         ];
 
         foreach ($courts as $courtName) {
-            CourtList::create([
-                'court_name' => $courtName,
-                'chamber_id' => $chamber->id,
-            ]);
+            CourtList::firstOrCreate(
+                [
+                    'court_name' => $courtName,
+                    'chamber_id' => $chamber->id,
+                ]
+            );
         }
     }
 }
