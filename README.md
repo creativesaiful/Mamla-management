@@ -1,79 +1,277 @@
-সেটআপ নির্দেশনা
-ধাপ ১: প্রজেক্ট ক্লোন করুন এবং ডিরেক্টরিতে যান
+# Mamla Management / Lawyer Case Diary
 
-Bash
+Mamla Management হলো আইনজীবী ও চেম্বারের মামলা ব্যবস্থাপনা, আদালত, নথি, কর্মী, এসএমএস এবং অ্যাকাউন্ট ব্যবস্থাপনার জন্য তৈরি Laravel অ্যাপ্লিকেশন।
 
-git clone YOUR_GIT_REPO_URL
-cd lawyer-case-diary
-(যদি গিট রিপো না থাকে, তাহলে উপরে দেওয়া Laravel project setup ধাপ থেকে শুরু করুন)
+## প্রধান ফিচার
 
-ধাপ ২: প্রয়োজনীয় প্যাকেজ ইনস্টল করুন
+- অ্যাডমিন, আইনজীবী ও স্টাফ ভূমিকা ভিত্তিক অ্যাক্সেস
+- চেম্বারভিত্তিক মামলা ও আদালত ব্যবস্থাপনা
+- মামলার পরবর্তী তারিখ, স্টেজ ও মন্তব্য সংরক্ষণ
+- মামলা অনুসন্ধান, PDF export ও DOCX তৈরি
+- কর্মী নিয়ন্ত্রণ ও আইনজীবী অনুমোদন
+- প্রোফাইল ও ছবি ব্যবস্থাপনা
+- SMS পাঠানো ও SMS লগ
+- Render/Docker আকারে cloud deployment
 
-Bash
+## Live deployment
 
+- Live URL: https://mamla-management.onrender.com
+- Login URL: https://mamla-management.onrender.com/login
+- Platform: Render free web service এবং PostgreSQL
+- Render web service ঘুমিয়ে থাকলে প্রথম request-এ কিছু সময় লাগতে পারে।
+- Free PostgreSQL-এর মেয়াদ/ব্যবহারের সীমা থাকতে পারে।
+
+## প্রথমবার লগইন
+
+[database/seeders/DatabaseSeeder.php](database/seeders/DatabaseSeeder.php)-এর seed-এ প্রাথমিক super-admin তৈরি হয়।
+
+- মোবাইল/লগইন: `01700000099`
+- পাসওয়ার্ড: `123456789`
+
+প্রথমবার প্রবেশের পর পাসওয়ার্ড পরিবর্তন করা বাঞ্ছনীয়। পাসওয়ার্ডটি সহজ এবং অনুমানযোগ্য, তাই production-এ নিজস্ব strong password ব্যবহার করুন।
+
+## প্রযুক্তি
+
+- PHP 8.2+
+- Laravel 12
+- Composer
+- Node.js ও npm
+- Vite
+- Bootstrap
+- PostgreSQL বা MySQL
+
+## স্থানীয় setup
+
+### ১. repository clone
+
+```bash
+git clone https://github.com/creativesaiful/Mamla-management.git
+cd Mamla-management
+```
+
+### ২. PHP ও frontend dependencies
+
+```bash
 composer install
 npm install
-ধাপ ৩: .env ফাইল কনফিগার করুন
+```
 
-.env.example ফাইলটি থেকে একটি কপি তৈরি করুন এবং এর নাম দিন .env।
+### ৩. environment configuration
 
-আপনার ডেটাবেস এবং অন্যান্য সার্ভিসের জন্য ভেরিয়েবলগুলো আপডেট করুন।
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-ধাপ ৪: ডেটাবেস মাইগ্রেশন ও সিডিং
+Windows/PowerShell-এ `.env.example` থেকে ম্যানুয়ালি `.env` তৈরি করুন অথবা:
 
-ডেটাবেস সার্ভার চালু আছে কিনা নিশ্চিত করুন।
+```powershell
+Copy-Item .env.example .env
+```
 
-নিচের কমান্ডটি রান করে টেবিল তৈরি এবং একটি ডিফল্ট অ্যাডমিন ইউজার তৈরি করুন।
+তারপর `.env`-এ database ও application URL সেট করুন। SQLite দিয়ে quick local setup করতে চাইলে:
 
-Bash
+```dotenv
+APP_URL=http://127.0.0.1:8000
+DB_CONNECTION=sqlite
+DB_DATABASE=/absolute/path/to/database/database.sqlite
+```
 
+SQLite ফাইল তৈরি করতে:
+
+```bash
+touch database/database.sqlite
+```
+
+Windows-এ ফাইলটি ম্যানুয়ালি তৈরি করতে পারেন।
+
+### ৪. migration ও seed
+
+```bash
 php artisan migrate --seed
-ধাপ ৫: অ্যাপ্লিকেশন সার্ভ করুন
+```
 
-Bash
+Migration ছাড়া seed চালাতে:
 
+```bash
+php artisan db:seed
+```
+
+Database reset করে migration ও seed আবার চালাতে:
+
+```bash
+php artisan migrate:fresh --seed
+```
+
+সতর্কতা: `migrate:fresh` বিদ্যমান database-এর সব টেবিল ও ডেটা মুছে ফেলবে।
+
+### ৫. frontend assets
+
+```bash
+npm run build
+```
+
+Development watch mode:
+
+```bash
+npm run dev
+```
+
+### ৬. application চালু
+
+```bash
 php artisan serve
-এখন আপনি আপনার ব্রাউজারে http://127.0.0.1:8000 ভিজিট করতে পারবেন।
+```
 
-টেস্ট করার ধাপ (Quick Test Plan)
-নতুন Lawyer রেজিস্ট্রেশন: /register এ যান। ফর্ম পূরণ করুন এবং সাবমিট করুন। নিশ্চিত করুন যে ইউজার তৈরি হয়েছে কিন্তু approved স্ট্যাটাস false।
+তারপর `http://127.0.0.1:8000/login` খুলুন।
 
-অ্যাডমিন লগইন ও অ্যাপ্রুভ:
+## গুরুত্বপূর্ণ environment variables
 
-ডিফল্ট অ্যাডমিন ইউজার দিয়ে লগইন করুন: মোবাইল 01700000001, পাসওয়ার্ড password।
+### Application
 
-admin/pending-lawyers এ যান।
+```dotenv
+APP_NAME="Lawyer Case Diary"
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://your-free-subdomain.example
+ASSET_URL=https://your-free-subdomain.example
+APP_KEY=base64-generated-key
+LOG_CHANNEL=stderr
+```
 
-পেমেন্ট স্ট্যাটাস ম্যানুয়ালি চেক করে নতুন রেজিস্টার করা ইউজারকে অ্যাপ্রুভ করুন।
+### PostgreSQL
 
-Lawyer লগইন (Remember Me):
+Laravel database config `DB_URL` ব্যবহার করে। Render-এর Internal Database URL সেট করুন:
 
-নতুন অ্যাপ্রুভড লইয়ার ইউজার দিয়ে লগইন করুন এবং "Remember Me" চেক করুন।
+```dotenv
+DB_CONNECTION=pgsql
+DB_URL=postgresql://user:password@internal-host/database
+DATABASE_URL=postgresql://user:password@internal-host/database
+```
 
-ব্রাউজার বন্ধ করে আবার খুলুন, নিশ্চিত করুন আপনি এখনও লগইন করা আছেন।
+### প্রাথমিক super-admin seed
 
-স্টাফ তৈরি ও লগইন:
+Deployment startup থেকে DatabaseSeeder চালাতে:
 
-লইয়ার ড্যাশবোর্ড থেকে একজন নতুন স্টাফ তৈরি করুন।
+```dotenv
+RUN_DATABASE_SEEDER=true
+SUPER_ADMIN_MOBILE=01700000099
+SUPER_ADMIN_PASSWORD=strong-password
+SUPER_ADMIN_NAME="Super Admin"
+```
 
-নতুন স্টাফ দিয়ে লগইন করে নিশ্চিত করুন যে তাদের অ্যাক্সেস কেবল সেই চেম্বারের মামলার মধ্যে সীমাবদ্ধ।
+Seeder সফলভাবে চলার পর `RUN_DATABASE_SEEDER=false` করা নিরাপদ। [DatabaseSeeder.php](database/seeders/DatabaseSeeder.php) env-এর মান না পেলে `01700000099` এবং `123456789` ব্যবহার করে।
 
-কেস CRUD ও AJAX সার্চ:
+## Docker
 
-কিছু নতুন মামলা তৈরি করুন।
+Repository-এর [Dockerfile](Dockerfile) এবং [docker/](docker/) ব্যবহার করে Docker build/run করা যায়।
 
-কেস লিস্ট পেজে গিয়ে তারিখ ফিল্টার এবং সার্চ বক্স ব্যবহার করে দেখুন রিলোড ছাড়া ফলাফল আপডেট হচ্ছে কিনা।
+```bash
+docker build -t mamla-management .
+docker run --rm -p 8080:80 \
+  -e APP_KEY="your-app-key" \
+  -e APP_URL="http://localhost:8080" \
+  -e DB_CONNECTION="pgsql" \
+  -e DB_URL="postgresql://..." \
+  mamla-management
+```
 
-SMS ও PDF এক্সপোর্ট:
+Container startup-এ migrations চালাতে:
 
-কেস লিস্ট থেকে একাধিক কেস সিলেক্ট করুন এবং "Send SMS" বাটনে ক্লিক করে মোডাল চালু করুন।
+```dotenv
+RUN_MIGRATIONS=true
+```
 
-টেস্ট SMS পাঠান।
+Container startup-এ DatabaseSeeder চালাতে:
 
-ফিল্টার করা বা সম্পূর্ণ তালিকা PDF এ এক্সপোর্ট করে দেখুন।
+```dotenv
+RUN_DATABASE_SEEDER=true
+```
 
-ডায়নামিক DOCX:
+`RUN_DATABASE_SEEDER=true` deployment startup-এর প্রতিবার seed চালায়। একবার সঠিক seed হয়ে গেলে false করে redeploy করুন।
 
-একটি মামলার বিস্তারিত পেজে যান।
+## Render deployment
 
-"Generate MS Word" অপশন থেকে একটি অ্যাপ্লিকেশন টাইপ সিলেক্ট করে .docx ফাইল ডাউনলোড করুন। নিশ্চিত করুন যে ফাইলের ভেতর মামলার তথ্যগুলো সঠিকভাবে এসেছে।
+1. Render Dashboard-এ নতুন Docker Web Service তৈরি করুন।
+2. `creativesaiful/Mamla-management` repository সংযুক্ত করুন।
+3. Branch `main` নির্বাচন করুন।
+4. Free compute plan নির্বাচন করুন।
+5. Render PostgreSQL database তৈরি/সংযুক্ত করুন।
+6. প্রয়োজনীয় environment variables যোগ করুন।
+7. Health check path `/login` দিন।
+8. Deploy করুন।
+
+Render-এর reverse proxy behind Laravel-কে HTTPS হিসেবে সঠিকভাবে ধরতে project-এর proxy configuration এবং `APP_URL`/`ASSET_URL` সেট রাখতে হবে।
+
+## সাধারণ Artisan commands
+
+```bash
+php artisan migrate
+php artisan migrate:status
+php artisan db:seed
+php artisan route:list
+php artisan view:cache
+php artisan config:cache
+php artisan optimize
+php artisan storage:link
+```
+
+## tests
+
+```bash
+php artisan test
+```
+
+Frontend production build:
+
+```bash
+npm run build
+```
+
+## নিশ্চিত করার তালিকা
+
+- `APP_KEY` সেট আছে।
+- Database URL ও credentials সঠিক।
+- Production-এ `APP_DEBUG=false`।
+- HTTPS-এর জন্য `APP_URL` ও `ASSET_URL` সঠিক।
+- `RUN_DATABASE_SEEDER` প্রয়োজন শেষ হলে false।
+- Storage এবং public uploaded files একটি persistent solution বা object storage-এ রাখা যায় কি না পরীক্ষা করুন।
+- SMS credentials production environment-এ সেট করুন।
+- bKash configuration বর্তমানে ব্যবহার না করলে payment/bKash UI ও routes disabled রাখা বাঞ্ছনীয়।
+
+## নিরাপত্তা নোট
+
+- Repository বা README-তে database password, SMS keys বা API secrets commit করবেন না।
+- `.env` এবং credentials Render environment variables বা secret manager-এ রাখুন।
+- আগে কোথাও expose হয়ে থাকলে database password, APP_KEY এবং API/SMS keys rotate করুন।
+- প্রাথমিক super-admin account তৈরি হওয়ার পর strong password সেট করুন।
+
+## সমস্যা সমাধান
+
+### Database connection error
+
+- `DB_CONNECTION=pgsql`
+- `DB_URL` এবং `DATABASE_URL` সঠিক আছে কিনা দেখুন।
+- Web service এবং database একই Render region/network-এ আছে কিনা নিশ্চিত করুন।
+
+### 419/CSRF বা HTTPS URL error
+
+- `APP_URL` ও `ASSET_URL` live HTTPS URL।
+- Render-এর trusted forwarded headers এবং HTTPS proxy configuration আছে কিনা নিশ্চিত করুন।
+
+### Assets/CSS load হচ্ছে না
+
+```bash
+npm run build
+php artisan storage:link
+```
+
+Deployment Docker build/assets output সঠিকভাবে তৈরি হয়েছে কিনা build logs দেখুন।
+
+### Migration foreign key error
+
+Migration fresh environment-এ পরীক্ষা করুন:
+
+```bash
+php artisan migrate:fresh --seed
+```
