@@ -14,4 +14,8 @@ if [ "${RUN_MIGRATIONS:-false}" = "true" ]; then
     runuser -u www-data -- php artisan migrate --force
 fi
 
+if [ "${RUN_SUPER_ADMIN_SEEDER:-false}" = "true" ]; then
+    runuser -u www-data -- php artisan db:seed --class=Database\\Seeders\\SuperAdminSeeder --force
+fi
+
 exec "$@"
