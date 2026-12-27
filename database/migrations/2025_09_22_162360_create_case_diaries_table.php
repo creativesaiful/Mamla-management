@@ -18,7 +18,7 @@ return new class extends Migration {
             $table->date('next_date')->nullable();
             $table->text('short_order')->nullable();
             $table->longText('details')->nullable();
-            $table->unsignedBigInteger('created_by');
+            $table->unsignedBigInteger('created_by')->nullable();
             $table->unsignedBigInteger('updated_by')->nullable();
             $table->timestamps();
 
