@@ -57,11 +57,6 @@ class CaseDiaryPolicy
      */
     public function delete(User $user, CaseDiary $caseDiary): bool
     {
-        // Admin can delete any case.
-        if ($user->isAdmin()) {
-            return true;
-        }
-
         // Only Lawyer can delete cases in their chamber.
         return $user->isLawyer() && $user->chamber_id === $caseDiary->chamber_id;
     }

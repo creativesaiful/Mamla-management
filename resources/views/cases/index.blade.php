@@ -44,7 +44,7 @@
                                 <td>{{ $case->court->court_name }}</td>
                                 <td>
                                     @if ($nextDate)
-                                        {{ $nextDate->next_date->format('m-d-Y') }}
+                                        {{ $nextDate->next_date->format('d-M-Y') }}
                                     @else
                                         <span class="text-danger">Not Set</span>
                                     @endif
@@ -52,12 +52,11 @@
                                 <td>
                                     @if ($nextDate)
                                         <a href="{{ route('cases.date-edit', $nextDate->id) }}"
-                                            class="btn btn-sm btn-danger">Edit</a>
+                                            class="btn btn-sm btn-danger">Edit Date</a>
                                     @else
                                         <a href="{{ route('cases.next-date-create', $case->id) }}"
                                             class="btn btn-sm btn-success">Set Next Date</a>
                                     @endif
-                                    <a href="{{ route('cases.edit', $case) }}" class="btn btn-sm btn-primary">Edit Case</a>
                                     <a href="{{ route('cases.show', $case) }}" class="btn btn-sm btn-info">View</a>
                                 </td>
                             </tr>

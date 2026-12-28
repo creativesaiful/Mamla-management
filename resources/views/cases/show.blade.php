@@ -58,6 +58,23 @@
                                 @endforeach
                             </tbody>
                         </table>
+
+                        <div class="d-flex justify-content-end gap-2 mt-3">
+                            @can('update', $caseDiary)
+                                <a href="{{ route('cases.edit', $caseDiary) }}" class="btn btn-primary"
+                                    style="width: 120px; height: 38px;">Edit Case</a>
+                            @endcan
+
+                            @can('delete', $caseDiary)
+                                <form action="{{ route('cases.destroy', $caseDiary) }}" method="POST"
+                                    onsubmit="return confirm('Are you sure you want to delete this case?');">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-danger"
+                                        style="width: 120px; height: 38px;">Delete Case</button>
+                                </form>
+                            @endcan
+                        </div>
                     </div>
                 </div>
             </div>
@@ -67,7 +84,7 @@
                 <div class="card shadow-sm mb-3">
                     <div class="card-header bg-success text-white fs-6">Generate Applications</div>
                     <div class="card-body">
-                        <form action="{{ route('cases.generate.docx', $caseDiary->id) }}" method="POST">
+                        <form id="generate-application-form" action="{{ route('cases.generate.docx', $caseDiary->id) }}" method="POST">
                             @csrf
                             <input type="hidden" name="short_order" value="{{ $dates[0]->short_order }}">
 
@@ -97,11 +114,9 @@
 
 
 <script>
-    // documnet on submit check at least one checkbox is selected
-    const form = document.querySelector('form');
-    form.addEventListener('submit', function(e) {
-        const checkboxes = document.querySelectorAll('input[name="applications[]"]:checked');
-        if (checkboxes.length === 0) {
+    const applicationForm = document.getElementById('generate-application-form');
+    applicationForm.addEventListener('submit', function(e) {
+        if (!applicationForm.querySelector('input[name="applications"]:checked')) {
             alert("কমপক্ষে একটি নির্বাচন করুন!");
             e.preventDefault();
         }
