@@ -13,7 +13,7 @@
                         <tr>
                             <th><input type="checkbox" id="select-all"></th>
                             <th>মামলা নং</th>
-                            <th>কোর্ট </th>
+                            
                             <th>বাদী</th>
                             <th>বিবাদী</th>
                             <th>মোবাইল</th>
@@ -36,7 +36,7 @@
                                     <input type="checkbox" class="case-checkbox" data-mobile="{{ $case->client_mobile }}">
                                 </td>
                                 <td>{{ $case->case_number }}</td>
-                                <td>{{ $case->court->court_name }}</td>
+                         
                                 <td>{{ $case->plaintiff_name }}</td>
                                 <td>{{ $case->defendant_name }}</td>
                                 <td><a href="tel:{{ $case->client_mobile }}">{{ $case->client_mobile }}</a></td>
