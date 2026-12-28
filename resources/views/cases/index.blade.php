@@ -11,17 +11,26 @@
                 <table id="today-cases-table" class="table table-striped table-hover">
                     <thead>
                         <tr>
-                            <th><input type="checkbox" id="select-all-today"></th>
+                            <th><input type="checkbox" id="select-all"></th>
                             <th>মামলা নং</th>
-                            <th>কোর্ট</th>
+                            <th>কোর্ট </th>
                             <th>বাদী</th>
                             <th>বিবাদী</th>
                             <th>মোবাইল</th>
+                            <th>স্টেজ</th>
+                            <th>কোর্ট </th>
+                            <th>পঃ তাং</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($cases as $case)
+                            @php
+                                $nextDate = $case->dates()
+                                    ->where('next_date', '>', today())
+                                    ->orderBy('next_date', 'asc')
+                                    ->first();
+                            @endphp
                             <tr>
                                 <td>
                                     <input type="checkbox" class="case-checkbox" data-mobile="{{ $case->client_mobile }}">
@@ -31,8 +40,24 @@
                                 <td>{{ $case->plaintiff_name }}</td>
                                 <td>{{ $case->defendant_name }}</td>
                                 <td><a href="tel:{{ $case->client_mobile }}">{{ $case->client_mobile }}</a></td>
+                                <td>{{ $nextDate?->short_order ?? 'Not Set' }}</td>
+                                <td>{{ $case->court->court_name }}</td>
                                 <td>
-                                    <a href="{{ route('cases.edit', $case) }}" class="btn btn-sm btn-primary">Edit</a>
+                                    @if ($nextDate)
+                                        {{ $nextDate->next_date->format('m-d-Y') }}
+                                    @else
+                                        <span class="text-danger">Not Set</span>
+                                    @endif
+                                </td>
+                                <td>
+                                    @if ($nextDate)
+                                        <a href="{{ route('cases.date-edit', $nextDate->id) }}"
+                                            class="btn btn-sm btn-danger">Edit</a>
+                                    @else
+                                        <a href="{{ route('cases.next-date-create', $case->case_id) }}"
+                                            class="btn btn-sm btn-success">Set Next Date</a>
+                                    @endif
+                                    <a href="{{ route('cases.edit', $case) }}" class="btn btn-sm btn-primary">Edit Case</a>
                                     <a href="{{ route('cases.show', $case) }}" class="btn btn-sm btn-info">View</a>
                                 </td>
                             </tr>
@@ -89,7 +114,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // Select all
-    document.getElementById('select-all-today').addEventListener('change', function(e){
+    document.getElementById('select-all').addEventListener('change', function(e){
         document.querySelectorAll('#today-cases-table .case-checkbox').forEach(cb => cb.checked = e.target.checked);
     });
 });
