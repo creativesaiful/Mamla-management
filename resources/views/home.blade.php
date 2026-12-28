@@ -124,16 +124,14 @@
 
                     <h4>Send SMS to Clients</h4>
 
-                    <textarea class="form-control mt-2" name="sms_text" rows="5" required>
-আপনার মামলার নাম্বার [case], পরবর্তী তারিখ [date]।
-                    </textarea>
+                    <label for="sms-message" class="form-label">SMS Message</label>
+                    <textarea id="sms-message" class="form-control mt-2" name="sms_text" rows="5" required>আপনার মামলা নং [case_number], আপনার মামলার পরবর্তী তারিখ [next_date]।</textarea>
+                    <div class="form-text">[case_number] এবং [next_date] প্রতিটি নির্বাচিত মামলার তথ্য দিয়ে স্বয়ংক্রিয়ভাবে বদলাবে।</div>
 
                     {{-- HIDDEN INPUT FOR PHONE NUMBERS --}}
                     <input type="hidden" name="mobiles" id="selectedMobiles">
 
-                    <button class="btn btn-primary mt-3">
-                        Send Now
-                    </button>
+                    <button class="btn btn-primary mt-3">Send Now</button>
                 </div>
 
             </form>
@@ -145,30 +143,29 @@
 
 @push('scripts')
 <script>
-    // Select all checkbox
-    document.getElementById("select-all")?.addEventListener("change", function(e) {
-        document.querySelectorAll(".case-checkbox").forEach(cb => cb.checked = e.target.checked);
+document.addEventListener('DOMContentLoaded', function() {
+    const selectAll = document.getElementById('select-all');
+    selectAll?.addEventListener('change', function(e) {
+        document.querySelectorAll('#today-cases-table .case-checkbox').forEach(cb => cb.checked = e.target.checked);
     });
+});
 
-    // Open modal
-    function showSmsModal() {
-        let selected = document.querySelectorAll(".case-checkbox:checked");
-
-        if (selected.length === 0) {
-            alert("Please select at least one case.");
-            return;
-        }
-
-        let phones = [];
-
-        selected.forEach(cb => {
-            phones.push(cb.dataset.mobile);
-        });
-
-        document.getElementById("selectedMobiles").value = phones.join(",");
-
-        $("#smsModal").modal("show");
+// Open SMS modal
+function showSmsModal() {
+    let selected = document.querySelectorAll('#today-cases-table .case-checkbox:checked');
+    if (selected.length === 0) {
+        alert('Please select at least one case.');
+        return;
     }
+
+    let phones = [];
+    selected.forEach(cb => phones.push(cb.dataset.mobile));
+
+    document.getElementById('selectedMobiles').value = phones.join(',');
+
+    const smsModal = new bootstrap.Modal(document.getElementById('smsModal'));
+    smsModal.show();
+}
 </script>
 
 {{-- DATATABLE --}}
