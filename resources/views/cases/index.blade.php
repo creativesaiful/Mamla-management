@@ -54,7 +54,7 @@
                                         <a href="{{ route('cases.date-edit', $nextDate->id) }}"
                                             class="btn btn-sm btn-danger">Edit</a>
                                     @else
-                                        <a href="{{ route('cases.next-date-create', $case->case_id) }}"
+                                        <a href="{{ route('cases.next-date-create', $case->id) }}"
                                             class="btn btn-sm btn-success">Set Next Date</a>
                                     @endif
                                     <a href="{{ route('cases.edit', $case) }}" class="btn btn-sm btn-primary">Edit Case</a>
