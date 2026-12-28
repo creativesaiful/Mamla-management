@@ -33,7 +33,10 @@
                             @endphp
                             <tr>
                                 <td>
-                                    <input type="checkbox" class="case-checkbox" data-mobile="{{ $case->client_mobile }}">
+                                    <input type="checkbox" class="case-checkbox"
+                                        data-mobile="{{ $case->client_mobile }}"
+                                        data-case="{{ $case->case_number }}"
+                                        data-date="{{ $nextDate ? $nextDate->next_date->format('d-m-Y') : 'Not Set' }}">
                                 </td>
                                 <td>{{ $case->case_number }}</td>
                          
@@ -80,10 +83,9 @@
 
                 <h4>Send SMS to Clients</h4>
 
-                {{-- Static message --}}
-                <textarea id="sms-message" class="form-control mt-2" name="sms_text" rows="5" required>
-আপনার মামলার আপডেট এসেছে। অনুগ্রহ করে সময়মতো পদক্ষেপ গ্রহণ করুন।
-                </textarea>
+                <label for="sms-message" class="form-label">SMS Message</label>
+                <textarea id="sms-message" class="form-control mt-2" name="sms_text" rows="5" required>আপনার মামলা নং [case_number], আপনার মামলার পরবর্তী তারিখ [next_date]।</textarea>
+                <div class="form-text">[case_number] এবং [next_date] প্রতিটি নির্বাচিত মামলার তথ্য দিয়ে স্বয়ংক্রিয়ভাবে বদলাবে।</div>
 
                 {{-- HIDDEN INPUT FOR PHONE NUMBERS --}}
                 <input type="hidden" name="mobiles" id="selectedMobiles">

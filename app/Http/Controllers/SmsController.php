@@ -42,8 +42,8 @@ class SmsController extends Controller
             $formattedDate = $nextDate ? $nextDate->next_date->format('d-m-Y') : "Not Set";
 
             $smsText = str_replace(
-                ['[case]', '[date]'],
-                [$caseNo, $formattedDate],
+                ['[case_number]', '[next_date]', '[case]', '[date]'],
+                [$caseNo, $formattedDate, $caseNo, $formattedDate],
                 $request->sms_text
             );
 
