@@ -17,6 +17,7 @@
                     </div>
                     <div class="card-body p-3">
                         <!-- Main Details Table -->
+                        <div class="table-responsive">
                         <table class="table table-bordered table-striped mb-3">
                             <thead class="table-light">
                                 <tr>
@@ -36,8 +37,10 @@
                                 </tr>
                             </tbody>
                         </table>
+                        </div>
 
                         <!-- Case Dates Table -->
+                        <div class="table-responsive">
                         <table class="table table-bordered table-hover mb-0">
                             <thead class="table-light">
                                 <tr>
@@ -58,11 +61,12 @@
                                 @endforeach
                             </tbody>
                         </table>
+                        </div>
 
-                        <div class="d-flex justify-content-end gap-2 mt-3">
+                        <div class="d-flex justify-content-end flex-wrap gap-2 mt-3">
                             @can('update', $caseDiary)
                                 <a href="{{ route('cases.edit', $caseDiary) }}" class="btn btn-primary"
-                                    style="width: 120px; height: 38px;">Edit Case</a>
+                                    style="min-width: 120px;">Edit Case</a>
                             @endcan
 
                             @can('delete', $caseDiary)
@@ -71,7 +75,7 @@
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-danger"
-                                        style="width: 120px; height: 38px;">Delete Case</button>
+                                        style="min-width: 120px;">Delete Case</button>
                                 </form>
                             @endcan
                         </div>
@@ -111,14 +115,20 @@
         </div>
     </div>
 @endsection
-
-
+@push('scripts')
 <script>
-    const applicationForm = document.getElementById('generate-application-form');
-    applicationForm.addEventListener('submit', function(e) {
-        if (!applicationForm.querySelector('input[name="applications"]:checked')) {
-            alert("কমপক্ষে একটি নির্বাচন করুন!");
-            e.preventDefault();
+    document.addEventListener('DOMContentLoaded', function () {
+        const applicationForm = document.getElementById('generate-application-form');
+        if (!applicationForm) {
+            return;
         }
+
+        applicationForm.addEventListener('submit', function(e) {
+            if (!applicationForm.querySelector('input[name="applications"]:checked')) {
+                alert("কমপক্ষে একটি নির্বাচন করুন!");
+                e.preventDefault();
+            }
+        });
     });
 </script>
+@endpush

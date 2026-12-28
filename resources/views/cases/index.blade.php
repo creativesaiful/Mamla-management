@@ -98,6 +98,10 @@
 @push('scripts')
 <script>
 document.addEventListener('DOMContentLoaded', function() {
+    const table = document.getElementById('today-cases-table');
+    if (!table) {
+        return;
+    }
 
     // DataTable
     $('#today-cases-table').DataTable({
@@ -113,7 +117,8 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // Select all
-    document.getElementById('select-all').addEventListener('change', function(e){
+    const selectAll = document.getElementById('select-all');
+    selectAll?.addEventListener('change', function(e){
         document.querySelectorAll('#today-cases-table .case-checkbox').forEach(cb => cb.checked = e.target.checked);
     });
 });

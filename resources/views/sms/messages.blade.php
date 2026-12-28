@@ -6,6 +6,7 @@
 
     <div class="card shadow">
         <div class="card-body">
+            <div class="table-responsive">
             <table id="smsTable" class="table table-striped table-hover table-bordered text-center">
                 <thead class="table-dark">
                     <tr>
@@ -55,6 +56,7 @@
                     @endforelse
                 </tbody>
             </table>
+            </div>
         </div>
     </div>
 </div>

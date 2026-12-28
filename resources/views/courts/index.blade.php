@@ -3,7 +3,8 @@
 
 {{-- list of courts with name, judge name, edit, delete --}}
 
-<table class="table">
+<div class="table-responsive">
+<table class="table table-striped align-middle">
     <thead>
         <tr>
             <th scope="col">#</th>
@@ -29,6 +30,7 @@
         </tr>
         @endforeach
     </tbody>
-
+</table>
+</div>
 @endsection
        

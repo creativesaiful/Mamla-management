@@ -5,7 +5,8 @@
 <div class="container">
     <h1>Staff List</h1>
     {{--Display the list of staff members in a table with Name and Mobile, Edit, Delete, Approve buttons --}}
-    <table class="table">
+    <div class="table-responsive">
+    <table class="table table-striped align-middle">
         <thead>
             <tr>
                 <th>Name</th>
@@ -36,6 +37,7 @@
             @endforeach
         </tbody>
     </table>
+    </div>
 
 
 

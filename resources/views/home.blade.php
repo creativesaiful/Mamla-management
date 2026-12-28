@@ -18,13 +18,13 @@
                 <div class="mb-3 ">
                     <form id="date-filter-form" class="row justify-content-between" action="{{ route('dashboard') }}"
                         method="GET">
-                        <div class="col-md-8 mb-2 row justify-content-between">
-                            <div class="col-md-8">
+                        <div class="col-12 col-md-8 mb-2 row g-2 justify-content-between">
+                            <div class="col-12 col-md-8">
                                 <input type="date" id="date-filter" name="selected_date" class="form-control"
-                                    value="{{ $selectedDate instanceof \Carbon\Carbon ? $selectedDate->format('d-m-Y') : $selectedDate }}">
+                                    value="{{ $selectedDate instanceof \Carbon\Carbon ? $selectedDate->format('Y-m-d') : \Carbon\Carbon::parse($selectedDate)->format('Y-m-d') }}">
                             </div>
-                            <div class="col-md-4">
-                                <input type="submit" value="Filter" class="btn btn-primary">
+                            <div class="col-12 col-md-4">
+                                <input type="submit" value="Filter" class="btn btn-primary w-100">
                             </div>
                         </div>
                     </form>
@@ -40,11 +40,11 @@
                                 <tr>
                                     <th><input type="checkbox" id="select-all"></th>
                                     <th>মামলা নং</th>
-                                    <th>কোর্ট </th>
                                     <th>বাদী</th>
                                     <th>বিবাদী</th>
                                     <th>মোবাইল</th>
                                     <th>স্টেজ</th>
+                                     <th>কোর্ট </th>
                                     <th>পঃ তাং</th>
                                     <th>Actions</th>
                                 </tr>
@@ -62,15 +62,13 @@
                                     <tr>
                                         <td>
                                             <input type="checkbox" class="case-checkbox"
-                                            
                                                 data-mobile="{{ $case->caseDiary->client_mobile }}"
                                                 data-case="{{ $case->caseDiary->case_number }}"
-                                                data-date="{{ $nextDate ? $nextDate->next_date->format('d-m-Y') : 'Not Set' }}"
+                                                data-date="{{ $nextDate ? $nextDate->next_date->format('d-M-Y') : 'Not Set' }}"
                                             >
                                         </td>
                                         <td>{{ $case->caseDiary->case_number }}</td>
-                                        <td>{{ $case->caseDiary->court->court_name }}</td>
-                                        <td>{{ $case->caseDiary->plaintiff_name }}</td>
+                                        <td > {{ $case->caseDiary->plaintiff_name }}</td>
                                         <td>{{ $case->caseDiary->defendant_name }}</td>
                                         <td>
                                             <a href="tel:{{ $case->caseDiary->client_mobile }}">
@@ -78,9 +76,10 @@
                                             </a>
                                         </td>
                                         <td>{{ $case->short_order }}</td>
+                                        <td>{{ $case->caseDiary->court->court_name }}</td>
                                         <td>
                                             @if ($nextDate)
-                                                {{ $nextDate->next_date->format('m-d-Y') }}
+                                                {{ $nextDate->next_date->format('d-M-Y') }}
                                             @else
                                                 <span class="text-danger">Not Set</span>
                                             @endif
@@ -147,7 +146,7 @@
 @push('scripts')
 <script>
     // Select all checkbox
-    document.getElementById("select-all").addEventListener("change", function(e) {
+    document.getElementById("select-all")?.addEventListener("change", function(e) {
         document.querySelectorAll(".case-checkbox").forEach(cb => cb.checked = e.target.checked);
     });
 
@@ -175,7 +174,12 @@
 {{-- DATATABLE --}}
 <script>
 $(document).ready(function() {
-    $('#today-cases-table').DataTable({
+    const table = document.getElementById('today-cases-table');
+    if (!table) {
+        return;
+    }
+
+    $(table).DataTable({
         dom: 'Bfrtip',
         paging: true,
         pageLength: 25,

@@ -18,7 +18,7 @@
                             <div class="mb-3">
                                 <label for="next_date" class="form-label">Next Date</label>
                                 <input type="date" id="next_date" name="next_date" class="form-control"
-                                    value="{{ $date->next_date->format('Y-m-d') }}" required min="{{ $date->next_date->format('Y-m-d') }}">
+                                    value="{{ $date->next_date->format('Y-m-d') }}" required>
                                 @error('next_date')
                                     <div class="text-danger">{{ $message }}</div>
                                 @enderror

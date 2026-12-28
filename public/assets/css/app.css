@@ -1,0 +1,166 @@
+#wrapper {
+    align-items: stretch;
+    min-height: 100vh;
+}
+
+#page-content-wrapper,
+.min-width-0 {
+    min-width: 0;
+}
+
+.app-sidebar {
+    background: #f8f9fa;
+    --bs-offcanvas-width: 220px;
+}
+
+.app-sidebar .offcanvas-body {
+    overflow-y: auto;
+}
+
+.app-sidebar .list-group-item {
+    border-left: 0;
+    border-right: 0;
+    min-height: 44px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.app-sidebar .list-group-item.active,
+.app-sidebar .list-group-item:hover {
+    background-color: #0d6efd;
+    color: #fff;
+}
+
+.navbar {
+    min-height: 56px;
+}
+
+.navbar-brand {
+    white-space: normal;
+}
+
+.navbar-actions {
+    flex-shrink: 0;
+}
+
+.card {
+    max-width: 100%;
+}
+
+.table-responsive {
+    -webkit-overflow-scrolling: touch;
+}
+
+.table {
+    vertical-align: middle;
+}
+
+.table td,
+.table th {
+    white-space: normal;
+}
+
+.table .actions,
+.table td:last-child {
+    white-space: normal;
+}
+
+.table td form {
+    display: inline-block;
+}
+
+.btn,
+.navbar .btn {
+    min-height: 38px;
+}
+
+.dataTables_wrapper .dt-buttons,
+.dataTables_wrapper .dataTables_filter,
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_paginate,
+.dataTables_wrapper .dataTables_info {
+    margin-bottom: 0.75rem;
+}
+
+.dataTables_wrapper .dt-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.dataTables_wrapper .dt-buttons .dt-button {
+    margin: 0;
+}
+
+.modal-dialog {
+    max-height: calc(100vh - 2rem);
+}
+
+@media (min-width: 768px) {
+    .app-sidebar {
+        width: 220px;
+        min-width: 220px;
+        flex: 0 0 220px;
+        height: 100vh;
+        position: sticky;
+        top: 0;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .app-sidebar {
+        --bs-offcanvas-width: min(280px, 85vw);
+    }
+
+    main.container-fluid {
+        padding-right: 0.75rem;
+        padding-left: 0.75rem;
+    }
+
+    .navbar-brand {
+        font-size: 1rem;
+        max-width: 150px;
+    }
+
+    .navbar-actions .btn {
+        min-height: 36px;
+        padding-right: 0.45rem;
+        padding-left: 0.45rem;
+    }
+
+    .card.p-3 {
+        padding: 0.75rem !important;
+    }
+
+    .dataTables_wrapper .row {
+        row-gap: 0.5rem;
+    }
+
+    .dataTables_wrapper .dataTables_filter,
+    .dataTables_wrapper .dataTables_length {
+        text-align: left !important;
+    }
+
+    .dataTables_wrapper .dataTables_filter input {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .modal-dialog {
+        margin: 0.5rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .navbar-brand {
+        max-width: 150px;
+        line-height: 1.1;
+    }
+
+    .app-sidebar-toggle {
+        margin-right: 0.35rem !important;
+    }
+
+    .dataTables_wrapper .dataTables_paginate {
+        overflow-x: auto;
+    }
+}

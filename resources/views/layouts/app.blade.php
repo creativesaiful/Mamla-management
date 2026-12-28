@@ -5,38 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lawyer Case Diary</title>
 
-    <!-- App CSS -->
-    <link href="{{ asset('assets/css/app.css') }}" rel="stylesheet">
-
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-        
-
-    <style>
-        .sidebar {
-            min-height: 100vh;
-        }
-
-        @media (max-width: 768px) {
-            .sidebar {
-                position: fixed;
-                z-index: 1000;
-            }
-        }
-
-        #sidebarCollapse .list-group-item {
-            transition: all 0.2s ease-in-out;
-            cursor: pointer;
-        }
-        #sidebarCollapse .list-group-item:hover {
-            background-color: #0d6efd;
-            color: #fff;
-        }
-        #sidebarCollapse .list-group-item.active {
-            font-weight: 500;
-        }
-    </style>
+    <!-- App CSS -->
+    <link href="{{ asset('assets/css/app.css') }}" rel="stylesheet">
 
     <!-- DataTables CSS -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
@@ -53,16 +26,16 @@
         
   
 
-        @include('layouts.sidebar')
+        @auth
+            @include('layouts.sidebar')
+        @endauth
 
-        <div id="page-content-wrapper" class="flex-grow-1">
+        <div id="page-content-wrapper" class="flex-grow-1 min-width-0">
             @include('layouts.navbar')
 
-            <div class="container-fluid mt-3">
-
-                
+            <main class="container-fluid py-3">
                 @yield('content')
-            </div>
+            </main>
         </div>
     </div>
 

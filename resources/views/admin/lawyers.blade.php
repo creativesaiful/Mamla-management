@@ -18,7 +18,8 @@
 @section('content')
     <div class="container">
         <h1>All Lawyers</h1>
-        <table class="table">
+        <div class="table-responsive">
+        <table class="table table-striped align-middle">
             <thead>
                 <tr>
                     <th>Name</th>
@@ -52,6 +53,7 @@
                 @endforeach
             </tbody>
         </table>
+        </div>
     </div>
 @endsection
 
