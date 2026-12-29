@@ -45,7 +45,7 @@
                                 <td><a href="tel:{{ $case->client_mobile }}">{{ $case->client_mobile }}</a></td>
                                 <td>{{ $nextDate?->short_order ?? 'Not Set' }}</td>
                                 <td>{{ $case->court->court_name }}</td>
-                                <td>
+                                <td data-order="{{ $nextDate?->next_date->format('Y-m-d') ?? '9999-12-31' }}">
                                     @if ($nextDate)
                                         {{ $nextDate->next_date->format('d-M-Y') }}
                                     @else
@@ -112,6 +112,7 @@ document.addEventListener('DOMContentLoaded', function() {
         pageLength: 25,
         lengthChange: true,
         info: true,
+        order: [],
         buttons: [
             { extend: 'pdfHtml5', text: '📄 Export PDF', className: 'btn btn-danger btn-sm', exportOptions: { columns: ':not(:first-child):not(:last-child)' } },
             { extend: 'print', text: '🖨️ Print Table', className: 'btn btn-success btn-sm', exportOptions: { columns: ':not(:first-child):not(:last-child)' } }

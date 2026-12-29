@@ -72,6 +72,7 @@ Route::middleware(['auth', RedirectIfNotApproved::class])->group(function () {
     
     Route::prefix('cases')->name('cases.')->group(function () {
     Route::get('/', [CaseDiaryController::class, 'index'])->name('index');
+    Route::get('/set-next-date', [CaseDiaryController::class, 'setNextDate'])->name('set-next-date');
     Route::get('/create', [CaseDiaryController::class, 'create'])->name('create');
     Route::get('/search', [CaseDiaryController::class, 'search'])->name('search');
     Route::get('/pdf-export', [CaseDiaryController::class, 'exportPdf'])->name('export.pdf');

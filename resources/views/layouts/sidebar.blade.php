@@ -27,6 +27,10 @@
                        class="list-group-item list-group-item-action d-flex align-items-center {{ request()->routeIs('cases.index') ? 'active text-white' : '' }}">
                        <i class="bi bi-journal-text me-2"></i> Case Diaries
                     </a>
+                    <a href="{{ route('cases.set-next-date') }}"
+                       class="list-group-item list-group-item-action d-flex align-items-center {{ request()->routeIs('cases.set-next-date') ? 'active text-white' : '' }}">
+                       <i class="bi bi-calendar-plus me-2"></i> Set Next Date
+                    </a>
                     <a href="{{ route('cases.create') }}"
                        class="list-group-item list-group-item-action d-flex align-items-center {{ request()->routeIs('cases.create') ? 'active text-white' : '' }}">
                        <i class="bi bi-plus-square me-2"></i> Create New Case

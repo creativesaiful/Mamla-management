@@ -32,12 +32,41 @@ class CaseDiaryController extends Controller
             $cases = $cases->where('chamber_id', Auth::user()->chamber_id);
         }
 
-        $cases = $cases->latest()->get();
+        $earliestFutureDate = Date::query()
+            ->selectRaw('MIN(next_date)')
+            ->whereColumn('dates.case_id', 'case_diaries.id')
+            ->whereDate('next_date', '>', today());
+
+        $cases = $cases
+            ->addSelect(['earliest_future_date' => $earliestFutureDate])
+            ->orderByRaw('CASE WHEN earliest_future_date IS NULL THEN 1 ELSE 0 END ASC')
+            ->orderBy('earliest_future_date', 'asc')
+            ->orderBy('case_number', 'asc')
+            ->orderBy('id', 'asc')
+            ->get();
         $courts = Auth::user()->isAdmin()
             ? CourtList::all()
             : CourtList::where('chamber_id', Auth::user()->chamber_id)->get();
 
         return view('cases.index', compact('cases', 'courts'));
+    }
+
+    public function setNextDate()
+    {
+        $cases = CaseDiary::query()
+            ->whereDoesntHave('dates', function ($query) {
+                $query->whereDate('next_date', '>', today());
+            });
+
+        if (Auth::user()->isAdmin()) {
+            $cases->with('chamber');
+        } else {
+            $cases->where('chamber_id', Auth::user()->chamber_id);
+        }
+
+        $cases = $cases->latest()->get();
+
+        return view('cases.set-next-date', compact('cases'));
     }
 
     public function search(Request $request)
@@ -105,7 +134,7 @@ class CaseDiaryController extends Controller
             'details' => 'nullable|string',
 
             // date model related fields
-            'next_date' => 'required|date|after_or_equal:today',
+            'next_date' => 'required|date',
             'short_order' => 'required|string',
             'comments' => 'nullable|string',
         ]);
@@ -165,7 +194,7 @@ public function editedDateUpdate(Request $request, Date $date)
 
   
     $validated = $request->validate([
-        'next_date' => 'required|date|after_or_equal:today',
+        'next_date' => 'required|date',
         'short_order' => 'required|string',
         'comments' => 'nullable|string',
     ]);
@@ -229,7 +258,7 @@ public function editedDateUpdate(Request $request, Date $date)
         $this->authorize('update', $caseDiary);
 
         $validated = $request->validate([
-            'next_date' => 'required|date|after_or_equal:today',
+            'next_date' => 'required|date',
             'short_order' => 'required|string',
             'comments' => 'nullable|string',
         ]);
