@@ -36,11 +36,16 @@ class CaseDiaryController extends Controller
             ->selectRaw('MIN(next_date)')
             ->whereColumn('dates.case_id', 'case_diaries.id')
             ->whereDate('next_date', '>', today());
+        $earliestFutureDateSql = $earliestFutureDate->toSql();
+        $earliestFutureDateBindings = $earliestFutureDate->getBindings();
 
         $cases = $cases
             ->addSelect(['earliest_future_date' => $earliestFutureDate])
-            ->orderByRaw('CASE WHEN earliest_future_date IS NULL THEN 1 ELSE 0 END ASC')
-            ->orderBy('earliest_future_date', 'asc')
+            ->orderByRaw(
+                "CASE WHEN ({$earliestFutureDateSql}) IS NULL THEN 1 ELSE 0 END ASC",
+                $earliestFutureDateBindings
+            )
+            ->orderByRaw("({$earliestFutureDateSql}) ASC", $earliestFutureDateBindings)
             ->orderBy('case_number', 'asc')
             ->orderBy('id', 'asc')
             ->get();
